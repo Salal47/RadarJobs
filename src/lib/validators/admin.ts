@@ -1,12 +1,18 @@
 import { z } from "zod";
 const isUrl = (v: string) => { try { return ["http:", "https:"].includes(new URL(v).protocol); } catch { return false; } };
 const optUrl = z.string().trim().refine((v) => v === "" || isUrl(v), "Enter full links, starting with https://").transform((v) => v || null);
+// "React, Node.js, AWS" -> ["React","Node.js","AWS"]. Splits on commas and new lines, drops empties and duplicates.
+export const parseTech = (s: string) => {
+  const seen = new Set<string>(), out: string[] = [];
+  for (const x of s.split(/[,\n]/)) { const t = x.trim().slice(0, 60), k = t.toLowerCase(); if (t && !seen.has(k)) { seen.add(k); out.push(t); } }
+  return out;
+};
 export const companySchema = z.object({
   name: z.string().trim().min(2, "Enter the company name.").max(80),
   website: optUrl, careersUrl: optUrl, linkedinUrl: optUrl,
   industry: z.string().trim().max(60), sizeRange: z.string().trim().max(20),
   priority: z.enum(["P1", "P2", "P3", "P4"]),
-  techStack: z.string().trim().max(300).transform((s) => s.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 15)),
+  techStack: z.string().transform(parseTech), // any length, any number of items
   scrapeEnabled: z.boolean(), adminNotes: z.string().max(2000),
 });
 export const sourceSchema = z.object({

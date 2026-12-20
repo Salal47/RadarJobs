@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Briefcase, Building2, ClipboardList, Inbox, LayoutGrid, ShieldCheck, User, UserCheck, Users } from "lucide-react";
+import { Briefcase, Building2, UsersRound, ClipboardList, Inbox, LayoutGrid, ShieldCheck, Crown, User, UserCheck, Users } from "lucide-react";
 const base = [
   { href: "/jobs", label: "Jobs", Icon: Briefcase },
   { href: "/companies", label: "Companies", Icon: Building2 },
+  { href: "/communities", label: "Communities", Icon: UsersRound },
   { href: "/tracker", label: "Tracker", Icon: ClipboardList },
   { href: "/me", label: "Me", Icon: User },
 ];
@@ -15,6 +16,8 @@ const adminLinks = [
   { href: "/admin/recruiters", label: "Recruiters", Icon: UserCheck },
   { href: "/admin/jobs", label: "Jobs", Icon: Briefcase },
   { href: "/admin/users", label: "Users", Icon: Users },
+  { href: "/admin/communities", label: "Communities", Icon: UsersRound },
+  { href: "/admin/plans", label: "Plans", Icon: Crown },
 ];
 export function AppShell({ children, role = "user" }: { children: React.ReactNode; role?: string }) {
   const path = usePathname();

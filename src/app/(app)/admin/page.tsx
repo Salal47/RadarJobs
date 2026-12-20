@@ -5,7 +5,7 @@ export default async function AdminHome() {
   await requireAdminPage();
   const c = await queueCounts();
   const add = [["Add company", "/admin/companies/new"], ["Add recruiter", "/admin/recruiters/new"], ["Add job", "/admin/jobs/new"]];
-  const manage = [["Review queue", "/admin/queue", `${c.companies + c.jobs + c.recruiters} waiting`], ["Companies", "/admin/companies", "Add, edit, remove"], ["Recruiters", "/admin/recruiters", "Trust, companies, remove"], ["Jobs", "/admin/jobs", "Add, edit, close, remove"], ["Users", "/admin/users", "Roles and bans"]];
+  const manage = [["Review queue", "/admin/queue", `${c.companies + c.jobs + c.recruiters} waiting`], ["Companies", "/admin/companies", "Add, edit, remove"], ["Recruiters", "/admin/recruiters", "Trust, companies, remove"], ["Jobs", "/admin/jobs", "Add, edit, close, remove"], ["Users", "/admin/users", "Roles, plans and bans"], ["Plans", "/admin/plans", "Free, Plus, Premium and limits"]];
   return (
     <>
       <h1 className="font-display text-2xl font-bold">Admin</h1>

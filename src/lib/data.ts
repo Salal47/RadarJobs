@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { clampLimit, decodeCursor, encodeCursor } from "@/lib/paginate";
 import type { Priority, Source } from "@/lib/mock";
+import { jobIdsInCommunity } from "@/lib/communities";
 
 export type Job = { id: string; company: string; slug: string; priority: Priority; title: string; level: string; mode: string; location: string; match: number | null; source: Source; verified: boolean; ago: string; description: string; applyUrl?: string };
 
@@ -21,8 +22,10 @@ const toJob = (r: any, match: number | null = null): Job => ({
 });
 const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
-export async function listJobs(o: { q?: string; priority?: string; companySlug?: string; cursor?: string; limit?: number }) {
+export async function listJobs(o: { q?: string; priority?: string; companySlug?: string; community?: string; cursor?: string; limit?: number }) {
   const supabase = await createClient(), n = clampLimit(o.limit);
+  const ids = o.community ? await jobIdsInCommunity(o.community) : null;
+  if (ids && !ids.length) return { rows: [] as Job[], nextCursor: null as string | null };
   let qb = supabase.from("jobs")
     .select("id,title,description,location,level,work_mode,source,created_at,companies!inner(name,slug,priority)")
     .eq("status", "open").eq("review_status", "approved")
@@ -30,6 +33,7 @@ export async function listJobs(o: { q?: string; priority?: string; companySlug?:
   if (o.q) qb = qb.ilike("title", `%${o.q.replace(/[%,()"]/g, " ")}%`);
   if (o.priority) qb = qb.eq("companies.priority", o.priority);
   if (o.companySlug) qb = qb.eq("companies.slug", o.companySlug);
+  if (ids) qb = qb.in("id", ids);
   const k = keyset(o.cursor); if (k) qb = qb.or(k);
   const { data } = await qb;
   const all = data ?? [], page = all.slice(0, n);

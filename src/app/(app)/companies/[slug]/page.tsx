@@ -5,6 +5,7 @@ import { PriorityBadge } from "@/components/Badges";
 import { ScoreBar } from "@/components/ScoreBar";
 import { JobCard } from "@/components/JobCard";
 import { EmptyState } from "@/components/EmptyState";
+import { TechBadges } from "@/components/TechBadges";
 export default async function Company({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = await getCompany(slug);
@@ -15,7 +16,7 @@ export default async function Company({ params }: { params: Promise<{ slug: stri
       <div className="flex items-center gap-3"><h1 className="font-display text-3xl font-bold">{c.name}</h1><PriorityBadge p={c.priority} /></div>
       <p className="text-muted">{[c.industry, c.size_range && `${c.size_range} people`, c.city].filter(Boolean).join(", ")}</p>
       {c.description && <p className="mt-3 max-w-2xl leading-relaxed">{c.description}</p>}
-      <div className="mt-3 flex flex-wrap gap-2">{(c.tech_stack ?? []).map((s: string) => <span key={s} className="rounded-full bg-surface px-3 py-1 text-sm">{s}</span>)}</div>
+      <div className="mt-3"><TechBadges items={c.tech_stack} /></div>
       {c.value !== null && (
         <section className="mt-5 rounded-card border border-line bg-surface p-4">
           <div className="flex items-baseline justify-between"><h2 className="font-display font-semibold">Value for me</h2><span className="font-display text-3xl font-bold text-accent">{c.value}</span></div>

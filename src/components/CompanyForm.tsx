@@ -24,7 +24,7 @@ export function CompanyForm({ action, d = {}, submit, edit = false }: { action: 
       </div>
       <L t="Priority"><select name="priority" defaultValue={d.priority ?? "P3"} className={input}>
         <option value="P1">P1: alert me instantly</option><option value="P2">P2: batched alerts</option><option value="P3">P3: daily digest</option><option value="P4">P4: digest, low</option></select></L>
-      <L t="Tech stack (comma separated)"><input name="techStack" defaultValue={(d.tech_stack ?? []).join(", ")} className={input} /></L>
+      <L t="Tech stack (comma separated, as many as you like)"><textarea name="techStack" rows={3} placeholder="React, Node.js, PostgreSQL, AWS" defaultValue={(d.tech_stack ?? []).join(", ")} className="rounded-input border border-line bg-surface p-4 text-base text-fg" /></L>
       {edit && <>
         <label className="flex min-h-12 items-center justify-between"><span>Scrape this company</span><input type="checkbox" name="scrapeEnabled" defaultChecked={d.scrape_enabled} className="size-5 accent-[#B6F24A]" /></label>
         <L t="Admin notes (never shown to users)"><textarea name="adminNotes" rows={3} defaultValue={d.admin_notes ?? ""} className="rounded-input border border-line bg-surface p-4 text-base text-fg" /></L>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 export function AdminTabs({ role }: { role: string }) {
   const path = usePathname();
-  const all = [["Overview", "/admin"], ["Review queue", "/admin/queue"], ["Companies", "/admin/companies"], ["Recruiters", "/admin/recruiters"], ["Jobs", "/admin/jobs"], ["Users", "/admin/users"]];
+  const all = [["Overview", "/admin"], ["Review queue", "/admin/queue"], ["Companies", "/admin/companies"], ["Recruiters", "/admin/recruiters"], ["Jobs", "/admin/jobs"], ["Users", "/admin/users"], ["Communities", "/admin/communities"], ["Plans", "/admin/plans"]];
   const tabs = role === "admin" ? all : all.filter(([, h]) => h === "/admin/queue");
   return (
     <nav className="mb-5 flex gap-2 overflow-x-auto border-b border-line pb-3">

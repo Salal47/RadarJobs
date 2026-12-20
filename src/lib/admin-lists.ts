@@ -27,7 +27,7 @@ export async function listAdminRecruiters(o: { trust?: string; cursor?: string; 
 }
 export async function listAdminUsers(o: { q?: string; role?: string; cursor?: string; limit?: number }) {
   const sb = await createClient(), n = clampLimit(o.limit);
-  let q = sb.from("profiles").select("id,display_name,role,banned_at,created_at").order("created_at", { ascending: false }).order("id", { ascending: false }).limit(n + 1);
+  let q = sb.from("profiles").select("id,display_name,role,plan,plan_expires_at,banned_at,created_at").order("created_at", { ascending: false }).order("id", { ascending: false }).limit(n + 1);
   if (o.q) q = q.ilike("display_name", clean(o.q));
   if (o.role) q = q.eq("role", o.role);
   const k = after(o.cursor); if (k) q = q.or(k);
